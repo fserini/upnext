@@ -1,0 +1,33 @@
+# Dipendenze
+node_modules/
+
+# Build / output
+dist/
+build/
+.vite/
+
+# Variabili d'ambiente e segreti (es. API key TMDB)
+.env
+.env.*
+!.env.example
+
+# Log
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Claude Code — impostazioni locali per-utente (non condivise)
+.claude/settings.local.json
+
+# Cache vari strumenti
+.eslintcache
+coverage/
