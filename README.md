@@ -26,6 +26,7 @@ personale** e come **progetto di portfolio**.
 | [`docs/01-analisi-funzionale.md`](./docs/01-analisi-funzionale.md) | Requisiti, user stories, casi d'uso. |
 | [`docs/02-analisi-tecnica.md`](./docs/02-analisi-tecnica.md) | Architettura, stack, modello dati, flussi. |
 | [`docs/03-piano-di-esecuzione.md`](./docs/03-piano-di-esecuzione.md) | Fasi, milestone, ordine di sviluppo. |
+| [`docs/04-design-system.md`](./docs/04-design-system.md) | Design system: palette, tipografia, componenti, regole UI. |
 | [`docs/linee-guida.md`](./docs/linee-guida.md) | Convenzioni e direttive di progetto (documento vivo). |
 | [`docs/git-workflow.md`](./docs/git-workflow.md) | Workflow Git (Git Flow): branch, PR, release, versioning. |
 | [`docs/adr/`](./docs/adr) | Architecture Decision Records: le decisioni prese e il perché. |

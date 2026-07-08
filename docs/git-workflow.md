@@ -133,15 +133,18 @@ Formato `MAJOR.MINOR.PATCH`. Durante la costruzione di V1 usiamo versioni
 > produce una storia di tag espressiva (portfolio) e rende la PWA installabile
 > già a metà percorso.
 
-## 10. Protezione dei branch (da attivare su GitHub)
+## 10. Protezione dei branch (ATTIVA)
 
-Queste regole non si impostano da git locale, ma dalle **impostazioni del repo**
-su GitHub (o via `gh api`):
+Regole attualmente **attive** su GitHub (impostate via `gh api`):
 
-- `main` e `develop`: **no push diretto**, modifiche solo via PR.
-- Quando ci sarà una **CI** (lint + test + build): richiedere che sia **verde**
-  prima del merge (previsto dalla Fase 0/1 in poi).
-- Eliminazione automatica dei branch dopo il merge (opzionale, comoda).
+- `main` e `develop`: **no push diretto**, modifiche **solo via PR** — vale
+  **anche per gli admin** (`enforce_admins`).
+- **No force-push** e **no cancellazione** dei due branch.
+- **Storia lineare** obbligatoria (coerente con lo squash merge).
+- Repo in **squash-only** (disabilitati merge-commit e rebase-merge) con
+  **eliminazione automatica** dei branch dopo il merge.
+- 🔲 **Da aggiungere** quando ci sarà la **CI** (lint + test + build): richiedere
+  che i check siano **verdi** prima del merge (previsto dalla Fase 0/1 in poi).
 
 ---
 
