@@ -1,4 +1,4 @@
-# WatchLog *(nome in codice provvisorio)*
+# UpNext
 
 Applicazione **PWA** per il tracking personale di serie TV e film — un tracker
 ispirato a [TV Time](https://www.tvtime.com/), pensato inizialmente per **uso
@@ -24,9 +24,10 @@ personale** e come **progetto di portfolio**.
 |---|---|
 | [`docs/00-vision-e-scope.md`](./docs/00-vision-e-scope.md) | Visione, obiettivi, cosa c'è e cosa NON c'è in V1. |
 | [`docs/01-analisi-funzionale.md`](./docs/01-analisi-funzionale.md) | Requisiti, user stories, casi d'uso. |
-| [`docs/02-analisi-tecnica.md`](./docs/02-analisi-tecnica.md) | Architettura, stack, modello dati, flussi. *(in arrivo)* |
-| [`docs/03-piano-di-esecuzione.md`](./docs/03-piano-di-esecuzione.md) | Fasi, milestone, ordine di sviluppo. *(in arrivo)* |
+| [`docs/02-analisi-tecnica.md`](./docs/02-analisi-tecnica.md) | Architettura, stack, modello dati, flussi. |
+| [`docs/03-piano-di-esecuzione.md`](./docs/03-piano-di-esecuzione.md) | Fasi, milestone, ordine di sviluppo. |
 | [`docs/linee-guida.md`](./docs/linee-guida.md) | Convenzioni e direttive di progetto (documento vivo). |
+| [`docs/git-workflow.md`](./docs/git-workflow.md) | Workflow Git (Git Flow): branch, PR, release, versioning. |
 | [`docs/adr/`](./docs/adr) | Architecture Decision Records: le decisioni prese e il perché. |
 
 ## Attribuzione

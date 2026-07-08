@@ -54,6 +54,11 @@ Numerati per poterli richiamare (es. nel piano di esecuzione e nei test).
 - **RF-10** — Il sistema mostra la **percentuale di completamento** di ogni serie.
 - **RF-11** — L'utente può fare check-in di un **film** (visto / non visto).
 
+### Rating personale
+- **RF-17** — L'utente può assegnare un **voto personale** a un titolo visto
+  (serie o film). *(Scala da definire in fase tecnica: es. 1–5 stelle o 1–10.)*
+- **RF-18** — L'utente può modificare o rimuovere un voto dato.
+
 ### Agenda uscite
 - **RF-12** — Il sistema mostra un **calendario** delle prossime uscite degli
   episodi delle serie seguite.
@@ -83,6 +88,10 @@ Numerati per poterli richiamare (es. nel piano di esecuzione e nei test).
   funzionalità; decisioni tracciate negli ADR.
 - **RNF-06 — Evolvibilità:** architettura pronta al multi-utente (V2) senza
   riscrittura (data layer astratto).
+- **RNF-07 — Internazionalizzazione (i18n):** interfaccia disponibile in
+  **italiano e inglese**; le stringhe non sono hard-coded ma passano da un sistema
+  di traduzione. I contenuti TMDB sono richiesti nella lingua attiva dove
+  disponibili.
 
 ## 5. User stories principali
 
@@ -143,10 +152,11 @@ Formato: *Come [ruolo], voglio [azione], così che [beneficio]*.
 
 ## 8. Domande aperte (funzionali)
 
-- 🔲 **Serie + film o solo serie in V1?** (Vedi RF-11: se i film escono da V1,
-  semplifica il modello dati.)
-- 🔲 **Voto/rating personale** dei titoli in V1 o rimandato? (TV Time lo ha.)
-- 🔲 **Notifiche** delle uscite: locali in V1 o solo V2?
+- ✅ **Serie + film in V1** — deciso (RF-11 confermato in scope).
+- ✅ **Rating personale in V1** — deciso (RF-17/RF-18).
+- ✅ **i18n IT+EN in V1** — deciso (RNF-07).
+- ✅ **Notifiche uscite:** nessuna in V1, solo agenda in-app (RF-12). Push → V2.
+- 🔲 **Scala del voto:** 1–5 stelle o 1–10? (Da chiudere in fase tecnica.)
 - 🔲 **Import da TV Time** (se offrono un export dei dati): interessante per gli
   utenti orfani, ma verosimilmente V2 (richiede login/multi-utente per avere
   senso su larga scala). Da segnare come idea.

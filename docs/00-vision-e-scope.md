@@ -54,14 +54,18 @@ mente perché a volte guidano scelte diverse:
 
 Ciò che la **prima versione** deve fare:
 
-- 🔍 **Ricerca** di serie TV e film (tramite TMDB).
+- 🔍 **Ricerca** di serie TV **e film** (tramite TMDB).
 - ➕ **Aggiungere** un titolo alle proprie liste.
 - 📺 **Tracking progressi serie:** segnare episodi come visti, vedere a che punto
   si è (episodio corrente / prossimo da vedere / percentuale completamento).
+- 🎬 **Tracking film:** segnare un film come visto / non visto.
+- ⭐ **Rating personale:** dare un voto ai titoli visti.
 - 📝 **Watchlist** ("da guardare").
 - 📅 **Calendario/Agenda uscite:** quando escono i prossimi episodi delle serie
-  seguite.
-- 📊 **Statistiche personali di base** (es. numero episodi visti, tempo totale).
+  seguite (vista *in-app*, senza notifiche push).
+- 📊 **Statistiche personali di base** (es. numero episodi visti, tempo totale,
+  voti dati).
+- 🌐 **Interfaccia multilingua (i18n):** italiano e inglese.
 - 💾 **Persistenza locale** offline-first (i dati restano sul dispositivo).
 - 📲 **Installabilità PWA** su Android.
 
@@ -75,9 +79,8 @@ completata:
 - ❌ **Login e multi-utente.** → vedi V2.
 - ❌ **Sincronizzazione tra dispositivi.** Conseguenza diretta dell'assenza di
   account: i dati vivono su un solo dispositivo. → vedi V2.
-- ❌ **Notifiche push** per le nuove uscite (dipendono da un backend). *(Da
-  valutare se una forma di notifica locale sia fattibile in V1 — vedi
-  [domande aperte](#8-domande-aperte).)*
+- ❌ **Notifiche push** per le nuove uscite (dipendono da un backend). In V1 le
+  uscite si consultano solo tramite l'**agenda in-app**. → V2.
 
 ## 7. Evoluzioni future (V2 e oltre)
 
@@ -106,15 +109,13 @@ Registrate qui per non perderle, **senza** che influenzino lo sviluppo di V1.
 
 ## 8. Domande aperte
 
-Punti ancora da decidere, da chiudere prima o durante l'analisi funzionale:
+Decisioni prese il 2026-07-08 (chiuse ✅), residue da decidere (🔲):
 
-- 🔲 **Nome dell'app** (attualmente "WatchLog" provvisorio).
-- 🔲 **Scope contenuti V1:** solo serie TV, oppure serie **e** film fin da
-  subito? (Impatta il modello dati: i film non hanno stagioni/episodi.)
-- 🔲 **Lingua dell'interfaccia** (italiano / inglese / entrambe). TMDB supporta
-  contenuti localizzati.
-- 🔲 **Notifiche uscite in V1:** fattibile una notifica *locale* senza backend, o
-  rimandiamo tutto a V2?
+- ✅ **Scope contenuti V1:** serie TV **e** film.
+- ✅ **Rating personale:** incluso in V1.
+- ✅ **Lingua interfaccia:** **entrambe** (i18n: italiano + inglese).
+- ✅ **Notifiche uscite:** nessuna push in V1, solo agenda in-app (push → V2).
+- ✅ **Nome dell'app: UpNext.**
 
 ---
 
