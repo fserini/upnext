@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UpNext — direzione visiva v0</title></head><body style="margin:0">
+<style>
+  :root{
+    --bg:#0B0E12; --bg-2:#0E1319;
+    --surface:#141A21; --surface-2:#1B232C; --surface-3:#222C36;
+    --line:rgba(255,255,255,.08); --line-strong:rgba(255,255,255,.14);
+    --text:#EEF2F6; --text-2:#9DAAB6; --text-3:#5C6975;
+    --accent:#F6B24C; --accent-2:#E89A2E; --accent-ink:#2A1C05;
+    --watched:#3FC29A; --watched-bg:rgba(63,194,154,.14);
+    --radius:14px;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  .wrap{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100%;padding:32px 20px 56px;line-height:1.5;
+    background-image:radial-gradient(1200px 480px at 78% -8%,rgba(246,178,76,.10),transparent 60%),radial-gradient(900px 520px at 8% 4%,rgba(63,120,194,.10),transparent 55%);}
+  .masthead{max-width:920px;margin:0 auto 30px}
+  .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:500;margin:0 0 10px}
+  .wordmark{font-size:34px;font-weight:600;letter-spacing:-.02em;margin:0}
+  .wordmark b{color:var(--accent);font-weight:600}
+  .tagline{color:var(--text-2);margin:8px 0 0;max-width:56ch;font-size:15px}
+
+  .stage{max-width:920px;margin:0 auto;display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start;justify-content:center}
+
+  .phone{width:320px;flex:0 0 auto;background:var(--bg-2);border:1px solid var(--line-strong);border-radius:34px;padding:12px;
+    box-shadow:0 30px 70px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.02) inset;}
+  .screen{background:var(--bg);border-radius:24px;overflow:hidden;position:relative}
+  .statusbar{display:flex;justify-content:space-between;align-items:center;padding:12px 18px 6px;font-size:12px;color:var(--text-2);font-variant-numeric:tabular-nums}
+  .statusbar .dots{display:flex;gap:5px}
+  .statusbar .dots i{width:5px;height:5px;border-radius:50%;background:var(--text-3)}
+
+  .apphead{display:flex;align-items:center;justify-content:space-between;padding:6px 18px 14px}
+  .apphead .brand{font-size:19px;font-weight:600;letter-spacing:-.01em}
+  .apphead .brand b{color:var(--accent);font-weight:600}
+  .apphead .tools{display:flex;gap:10px;color:var(--text-2)}
+  .iconbtn{width:34px;height:34px;border-radius:10px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-size:15px;color:var(--text-2)}
+  .avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#3a4a5c,#222c36);display:grid;place-items:center;font-size:12px;color:var(--text);font-weight:600}
+
+  .sec{padding:6px 18px 4px;display:flex;align-items:baseline;justify-content:space-between}
+  .sec h3{font-size:15px;font-weight:600;margin:0;letter-spacing:-.01em}
+  .sec span{font-size:12px;color:var(--text-3)}
+
+  .cw{padding:8px 18px 4px;display:flex;flex-direction:column;gap:12px}
+  .card{display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px}
+  .poster{width:58px;height:82px;border-radius:9px;flex:0 0 auto;position:relative;overflow:hidden}
+  .poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.45))}
+  .p-sev{background:linear-gradient(150deg,#13323a,#0b171b)}
+  .p-exp{background:linear-gradient(150deg,#2a2140,#11101c)}
+  .p-dark{background:linear-gradient(150deg,#20272e,#0c0f13)}
+  .p-and{background:linear-gradient(150deg,#3a2a12,#14100a)}
+  .cardbody{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+  .cardbody .t{font-size:14px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cardbody .next{font-size:12px;color:var(--text-2);margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prog{height:4px;border-radius:99px;background:var(--surface-3);margin-top:9px;overflow:hidden}
+  .prog i{display:block;height:100%;background:var(--accent);border-radius:99px}
+  .checkin{width:44px;height:44px;flex:0 0 auto;align-self:center;border-radius:50%;background:var(--accent);color:var(--accent-ink);
+    display:grid;place-items:center;font-size:19px;font-weight:700;box-shadow:0 6px 18px -6px rgba(246,178,76,.7)}
+
+  .agenda{padding:10px 0 4px;display:flex;gap:10px;overflow:hidden;padding-left:18px}
+  .chip{flex:0 0 auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-width:120px}
+  .chip .day{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  .chip .show{font-size:13px;font-weight:500;margin-top:4px}
+  .chip .ep{font-size:11px;color:var(--text-3);margin-top:1px;font-variant-numeric:tabular-nums}
+
+  .tabbar{display:flex;justify-content:space-around;align-items:center;padding:12px 8px 16px;border-top:1px solid var(--line);margin-top:12px;background:var(--bg-2)}
+  .tab{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;color:var(--text-3);flex:1}
+  .tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7}
+  .tab.on{color:var(--accent)}
+
+  /* ---- Screen 2: detail ---- */
+  .hero{position:relative;height:186px;background:linear-gradient(155deg,#3a2a12 0%,#241a2e 55%,#0c0f13 100%)}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,14,18,0) 30%,var(--bg))}
+  .hero .back{position:absolute;top:12px;left:14px;z-index:2;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.4);border:1px solid var(--line);display:grid;place-items:center;color:var(--text);font-size:15px}
+  .heroinfo{position:absolute;left:18px;right:18px;bottom:12px;z-index:2}
+  .heroinfo h2{font-size:23px;font-weight:600;margin:0;letter-spacing:-.02em}
+  .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--text-2);font-variant-numeric:tabular-nums}
+  .meta .pill{background:var(--surface-2);border:1px solid var(--line);border-radius:99px;padding:2px 9px}
+  .stars{color:var(--accent);letter-spacing:2px;font-size:13px}
+  .stars .off{color:var(--text-3)}
+  .ring{position:absolute;right:18px;top:14px;z-index:2;width:52px;height:52px}
+
+  .seasons{display:flex;gap:8px;padding:14px 18px 6px;overflow:hidden}
+  .seg{font-size:12px;padding:7px 12px;border-radius:99px;border:1px solid var(--line);color:var(--text-2);background:var(--surface);white-space:nowrap}
+  .seg.on{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:600}
+
+  .eplist{padding:4px 18px}
+  .ep{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .ep:last-child{border-bottom:0}
+  .epnum{width:26px;font-size:12px;color:var(--text-3);font-variant-numeric:tabular-nums;text-align:center}
+  .eptitle{flex:1;min-width:0}
+  .eptitle .n{font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .eptitle .d{font-size:11px;color:var(--text-3);margin-top:1px;font-variant-numeric:tabular-nums}
+  .mark{width:26px;height:26px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;font-size:13px;border:1.5px solid var(--line-strong);color:var(--text-3)}
+  .mark.done{background:var(--watched-bg);border-color:transparent;color:var(--watched)}
+  .ep.nextup{background:linear-gradient(90deg,rgba(246,178,76,.10),transparent);margin:0 -18px;padding:11px 18px;border-radius:10px}
+  .ep.nextup .badge{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-right:2px}
+  .cta{margin:12px 18px 4px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:13px;width:calc(100% - 36px);font-size:14px;font-weight:600;font-family:inherit}
+
+  /* ---- design notes ---- */
+  .notes{max-width:920px;margin:40px auto 0;border-top:1px solid var(--line);padding-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}
+  .notes h4{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-3);margin:0 0 12px;font-weight:600}
+  .sw{display:flex;align-items:center;gap:10px;margin-bottom:9px;font-size:12.5px;color:var(--text-2)}
+  .sw i{width:22px;height:22px;border-radius:6px;border:1px solid var(--line);flex:0 0 auto}
+  .sw code{color:var(--text-3);font-size:11px;margin-left:auto}
+  .lightcard{background:#F4F1EC;border-radius:12px;padding:10px;display:flex;gap:10px;align-items:center}
+  .lightcard .lp{width:34px;height:48px;border-radius:7px;background:linear-gradient(150deg,#c9b48f,#8a7a5c)}
+  .lightcard .lt{font-size:12px;font-weight:600;color:#20242a}
+  .lightcard .ln{font-size:10.5px;color:#6a7078;margin-top:2px}
+  .lightcard .lc{margin-left:auto;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;font-size:14px}
+  .cap{font-size:11px;color:var(--text-3);margin-top:8px}
+  @media (prefers-reduced-motion:no-preference){.phone{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}.stage .phone:nth-child(2){animation-delay:.08s}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
+</style>
+
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow">Direzione visiva · v0</p>
+    <h1 class="wordmark">Up<b>Next</b></h1>
+    <p class="tagline">Cinematic dark, poster al centro, un solo accento caldo. Navigazione a tab in basso, feeling da app nativa Android. Ecco due schermate chiave.</p>
+  </header>
+
+  <div class="stage">
+
+    <!-- SCREEN 1 -->
+    <div class="phone">
+      <div class="screen">
+        <div class="statusbar"><span>21:42</span><span class="dots"><i></i><i></i><i></i></span></div>
+        <div class="apphead">
+          <div class="brand">Up<b>Next</b></div>
+          <div class="tools">
+            <div class="iconbtn" aria-label="Tema">☾</div>
+            <div class="avatar">FS</div>
+          </div>
+        </div>
+
+        <div class="sec"><h3>Continua a guardare</h3><span>3 in corso</span></div>
+        <div class="cw">
+          <div class="card">
+            <div class="poster p-sev"></div>
+            <div class="cardbody">
+              <div class="t">Severance</div>
+              <div class="next">S2 · E4 · “Woe’s Hollow”</div>
+              <div class="prog"><i style="width:40%"></i></div>
+            </div>
+            <div class="checkin" title="Check-in">✓</div>
+          </div>
+          <div class="card">
+            <div class="poster p-exp"></div>
+            <div class="cardbody">
+              <div class="t">The Expanse</div>
+              <div class="next">S3 · E7 · “Delta-V”</div>
+              <div class="prog"><i style="width:78%"></i></div>
+            </div>
+            <div class="checkin" title="Check-in">✓</div>
+          </div>
+          <div class="card">
+            <div class="poster p-dark"></div>
+            <div class="cardbody">
+              <div class="t">Dark</div>
+              <div class="next">S1 · E6 · “Sic Mundus…”</div>
+              <div class="prog"><i style="width:55%"></i></div>
+            </div>
+            <div class="checkin" title="Check-in">✓</div>
+          </div>
+        </div>
+
+        <div class="sec" style="margin-top:8px"><h3>In uscita</h3><span>questa settimana</span></div>
+        <div class="agenda">
+          <div class="chip"><div class="day">Gio</div><div class="show">Foundation</div><div class="ep">S3 · E5</div></div>
+          <div class="chip"><div class="day">Ven</div><div class="show">Andor</div><div class="ep">S2 · E9</div></div>
+          <div class="chip"><div class="day">Dom</div><div class="show">Silo</div><div class="ep">S2 · E3</div></div>
+        </div>
+
+        <nav class="tabbar">
+          <div class="tab on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v9h14v-9"/></svg>Home</div>
+          <div class="tab"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Cerca</div>
+          <div class="tab"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Agenda</div>
+          <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Statistiche</div>
+        </nav>
+      </div>
+    </div>
+
+    <!-- SCREEN 2 -->
+    <div class="phone">
+      <div class="screen">
+        <div class="hero">
+          <div class="back">‹</div>
+          <svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="3"/><circle cx="18" cy="18" r="15.5" fill="none" stroke="#F6B24C" stroke-width="3" stroke-linecap="round" stroke-dasharray="97" stroke-dashoffset="37" transform="rotate(-90 18 18)"/><text x="18" y="21.5" text-anchor="middle" font-size="9" fill="#EEF2F6" font-family="system-ui" font-weight="600">62%</text></svg>
+          <div class="heroinfo">
+            <h2>Andor</h2>
+            <div class="meta">
+              <span class="stars">★★★★<span class="off">★</span></span>
+              <span class="pill">2022</span><span class="pill">Sci-Fi</span><span class="pill">2 stagioni</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="seasons">
+          <div class="seg on">Stagione 1</div>
+          <div class="seg">Stagione 2</div>
+        </div>
+
+        <div class="eplist">
+          <div class="ep"><div class="epnum">1</div><div class="eptitle"><div class="n">Kassa</div><div class="d">21 set 2022</div></div><div class="mark done">✓</div></div>
+          <div class="ep"><div class="epnum">2</div><div class="eptitle"><div class="n">That Would Be Me</div><div class="d">21 set 2022</div></div><div class="mark done">✓</div></div>
+          <div class="ep"><div class="epnum">3</div><div class="eptitle"><div class="n">Reckoning</div><div class="d">21 set 2022</div></div><div class="mark done">✓</div></div>
+          <div class="ep nextup"><div class="epnum">4</div><div class="eptitle"><div class="n"><span class="badge">Prossimo</span> Aldhani</div><div class="d">28 set 2022</div></div><div class="mark">○</div></div>
+          <div class="ep"><div class="epnum">5</div><div class="eptitle"><div class="n">The Axe Forgets</div><div class="d">5 ott 2022</div></div><div class="mark">○</div></div>
+        </div>
+        <button class="cta">Segna stagione come vista</button>
+
+        <nav class="tabbar">
+          <div class="tab"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v9h14v-9"/></svg>Home</div>
+          <div class="tab"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Cerca</div>
+          <div class="tab"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Agenda</div>
+          <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Statistiche</div>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESIGN NOTES -->
+  <section class="notes">
+    <div>
+      <h4>Palette</h4>
+      <div class="sw"><i style="background:#0B0E12"></i>Fondo cinematic<code>#0B0E12</code></div>
+      <div class="sw"><i style="background:#141A21"></i>Superficie card<code>#141A21</code></div>
+      <div class="sw"><i style="background:#F6B24C"></i>Accento (caldo)<code>#F6B24C</code></div>
+      <div class="sw"><i style="background:#3FC29A"></i>Visto / watched<code>#3FC29A</code></div>
+      <p class="cap">Contrasto caldo/freddo = look da color grading cinematografico. Un solo accento per le azioni.</p>
+    </div>
+    <div>
+      <h4>Tipografia & componenti</h4>
+      <div class="sw">Titoli 600, testo 400/500</div>
+      <div class="sw">Numeri episodi in tabular-nums</div>
+      <div class="sw">Card 14px radius · tab bar in basso</div>
+      <div class="sw">Check-in = pulsante accent circolare</div>
+      <p class="cap">Componenti da shadcn/ui, tematizzati con questi token.</p>
+    </div>
+    <div>
+      <h4>Anche in chiaro (toggle)</h4>
+      <div class="lightcard">
+        <div class="lp"></div>
+        <div><div class="lt">Severance</div><div class="ln">S2 · E4 · 40%</div></div>
+        <div class="lc">✓</div>
+      </div>
+      <p class="cap">Dark-first, ma il tema chiaro resta disponibile con lo stesso accento.</p>
+    </div>
+  </section>
+</div>
+</body></html>

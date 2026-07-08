@@ -54,6 +54,10 @@
   con tutto dentro.
 - **Naming:** componenti React in `PascalCase`; hook `useCamelCase`; file dei
   componenti come il componente (`SeriesCard.tsx`).
+- **UI/Styling:** Tailwind CSS + **shadcn/ui** (icone lucide-react, animazioni
+  Framer Motion). Tema **cinematic dark**, dark-first + toggle. I **token** del
+  tema sono la fonte di verità: vedi [`04-design-system.md`](./04-design-system.md).
+  Niente colori hard-coded nei componenti, si usano i token.
 - **Data layer astratto:** l'accesso ai dati passa **sempre** da un'interfaccia
   `Repository`, mai direttamente da IndexedDB/Dexie nei componenti. (È ciò che
   renderà indolore il passaggio a un backend in V2.)
@@ -111,6 +115,13 @@
   di tag espressiva.)
 - **2026-07-08** — **Nome dell'app: UpNext.** Repo GitHub: `fserini/upnext`
   (pubblico).
+- **2026-07-08** — Branch protection **attiva** su `main` e `develop` (PR
+  obbligatoria anche per admin, no force-push, storia lineare); repo in
+  **squash-only** con auto-delete dei branch dopo merge.
+- **2026-07-08** — UI con **shadcn/ui** (su Tailwind), non HTML/CSS nudo. Mood
+  **cinematic dark**, dark-first + toggle, accento caldo unico. Vedi
+  [[04-design-system]] e ADR-0005.
+- **2026-07-08** — **Rating a 5 stelle** (non 1–10).
 
 ---
 

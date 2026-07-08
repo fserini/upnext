@@ -30,6 +30,7 @@ Ogni ADR segue questo schema:
 | [0002](./0002-persistenza-local-first-indexeddb.md) | Persistenza local-first con IndexedDB | Accettato |
 | [0003](./0003-metadati-tmdb-e-proxy-serverless.md) | Metadati da TMDB dietro proxy serverless | Accettato |
 | [0004](./0004-backend-multiutente-rimandato-v2-supabase.md) | Backend multi-utente rimandato a V2 (Supabase) | Accettato |
+| [0005](./0005-design-system-shadcn-cinematic-dark.md) | Component layer (shadcn/ui) e direzione "cinematic dark" | Accettato |
 
 > Nuova decisione? Copia il formato, dai il numero progressivo successivo, e
 > aggiungi la riga qui.
